@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+:root {
+  --bg: 25 15% 6%;
+  --surface: 25 12% 10%;
+  --text: 35 20% 95%;
+  --muted: 30 10% 52%;
+  --stroke: 25 10% 14%;
+  --accent: 30 60% 55%;
+
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Playfair Display', serif;
+}
+
+@theme {
+  --font-body: var(--font-body);
+  --font-display: var(--font-display);
+
+  --color-bg: hsl(var(--bg));
+  --color-surface: hsl(var(--surface));
+  --color-text-primary: hsl(var(--text));
+  --color-muted: hsl(var(--muted));
+  --color-stroke: hsl(var(--stroke));
+  --color-accent: hsl(var(--accent));
+}
+
+/* ─── Smooth Scrolling ─── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ─── Body Styles ─── */
+body {
+  background-color: hsl(var(--bg));
+  color: hsl(var(--text));
+  font-family: var(--font-body);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Film Grain Overlay ─── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4i0pSAAAAGnRSTlMABQkOExkfJSsxNzxCR0xRVltgZWpvc3h9giTm3GsAAAChSURBVEjH7ZRBDoAgDATbLqD4/4d6UZOuBCQexMR5APZC0nVZ8iclFRkLOMY5t/FkSuJ1uigOdyJkn67TRXWok2CfrtO1XRwI+3Sd3u6Gh/10nT5cWBz2043SQCQ96bpIV4cdmU035pC8RFJjhp1j1nKkzNFaxqqlzDG3aClztFqQlDlWK2iJHGsUJGWO1QuaMsdqBU2ZY/WCpMhxAL/3m/kEpjMpp8Y4pY8AAAAASUVORK5CYII=");
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+}
+
+/* ─── Selection Styling ─── */
+::selection {
+  background-color: hsl(var(--accent) / 0.3);
+  color: hsl(var(--text));
+}
+
+::-moz-selection {
+  background-color: hsl(var(--accent) / 0.3);
+  color: hsl(var(--text));
+}
+
+/* ─── Custom Cursor on fine-pointer devices ─── */
+@media (pointer: fine) {
+  body, a, button, [data-cursor], input, textarea, select, label {
+    cursor: none !important;
+  }
+}
+
+/* ─── Accent Gradient Utilities ─── */
+.accent-gradient {
+  background: linear-gradient(90deg, #C8873A 0%, #8B4E1E 100%);
+}
+
+.accent-gradient-text {
+  background: linear-gradient(90deg, #C8873A 0%, #8B4E1E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Gradient Border Hover ─── */
+.accent-border-hover {
+  position: relative;
+}
+.accent-border-hover::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(90deg, #C8873A 0%, #8B4E1E 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 10;
+}
+.accent-border-hover:hover::after {
+  opacity: 1;
+}
+
+/* ─── Glass Morphism Utility ─── */
+.glass {
+  background: rgba(20, 14, 10, 0.6);
+  backdrop-filter: blur(24px) saturate(1.2);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Text Glow Utility ─── */
+.text-glow {
+  text-shadow: 0 0 40px rgba(200, 135, 58, 0.3),
+               0 0 80px rgba(200, 135, 58, 0.1);
+}
+
+/* ─── Scrollbar Hide ─── */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ─── Halftone Texture Overlay ─── */
+.halftone-overlay {
+  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.4) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* ═══════════════════════════════════════════
+   KEYFRAMES — Premium cubic-bezier easing
+   ═══════════════════════════════════════════ */
+
+@keyframes scroll-down {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+@keyframes role-fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+@keyframes steam-rise {
+  0%   { opacity: 0; transform: translateY(0) scaleX(1); }
+  50%  { opacity: 0.6; transform: translateY(-12px) scaleX(1.1); }
+  100% { opacity: 0; transform: translateY(-24px) scaleX(0.9); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(200, 135, 58, 0.2); }
+  50%      { box-shadow: 0 0 20px rgba(200, 135, 58, 0.4); }
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes text-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+
+/* ─── Animation Utility Classes ─── */
+.animate-scroll-down {
+  animation: scroll-down 1.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.animate-role-fade-in {
+  animation: role-fade-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gradient-shift {
+  animation: gradient-shift 6s ease infinite;
+  background-size: 200% 200%;
+}
+
+.animate-steam-rise {
+  animation: steam-rise 3s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-reveal-up {
+  animation: reveal-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-text-reveal {
+  animation: text-reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
